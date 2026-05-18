@@ -1,0 +1,173 @@
+ /* CSS Reset and Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #080808; /* Deep dark space background */
+            color: #f0f0f0;
+            line-height: 1.6;
+        }
+
+        /* Essential Color Palette */
+        :root {
+            --neon-green: #00ff41; /* Primary neon color */
+            --subtle-text: #aaaaaa;
+            --section-bg: #111111;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* 1. Simplistic Header */
+        header {
+            padding: 20px 5%;
+            border-bottom: 2px solid var(--neon-green);
+            display: flex;
+            justify-content: center; /* Center for simplicity */
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: var(--neon-green);
+            text-shadow: 0 0 10px var(--neon-green), 0 0 20px var(--neon-green); /* Simplistic Neon Glow */
+        }
+
+        /* 2. Eye-Catching Banner (Hero Section) */
+        .hero {
+            position: relative;
+            height: 70vh; /* Takes up most of the viewport */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden; /* For simplistic animation overflow */
+        }
+
+        /* Simplistic, dark background effect */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), /* Subtle Dark Overlay */
+                radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%); /* Simplistic Sky Gradient */
+            z-index: -1;
+        }
+
+        /* Simple animation element for "eye-catching" effect */
+        .hero-animation {
+            position: absolute;
+            top: 10%;
+            left: 5%;
+            width: 90%;
+            height: 80%;
+            background-image: 
+                radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 3px),
+                radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 2px),
+                radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 3px);
+            background-size: 550px 550px, 350px 350px, 250px 250px;
+            background-position: 0 0, 40px 60px, 130px 270px;
+            animation: starryFlow 200s linear infinite; /* Simple animation */
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        @keyframes starryFlow {
+            from { background-position: 0 0, 40px 60px, 130px 270px; }
+            to { background-position: 100% 100%, 140px 160px, 230px 370px; }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+        }
+
+        .hero h2 {
+            font-size: 4rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            color: var(--neon-green);
+            text-shadow: 0 0 15px var(--neon-green), 0 0 30px var(--neon-green);
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--subtle-text);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* 3. Department Grid */
+        .departments {
+            padding: 80px 5%;
+            background-color: var(--section-bg);
+        }
+
+        .departments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Simplistic grid response */
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .dept-card {
+            border: 2px solid transparent;
+            padding: 40px;
+            text-align: center;
+            transition: border-color 0.3s ease, background-color 0.3s ease;
+        }
+
+        .dept-card:hover {
+            border-color: var(--neon-green);
+            background-color: #1a1a1a;
+        }
+
+        .dept-icon {
+            font-size: 3rem;
+            color: var(--neon-green);
+            margin-bottom: 20px;
+        }
+
+        .dept-card h3 {
+            font-size: 1.5rem;
+            color: var(--neon-green);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .dept-card p {
+            color: var(--subtle-text);
+            font-size: 1rem;
+        }
+
+        /* 4. Simplistic Footer */
+        footer {
+            padding: 40px 5%;
+            background-color: #000000;
+            text-align: center;
+            border-top: 1px solid #333;
+        }
+
+        footer p {
+            color: #555555;
+            font-size: 0.9rem;
+        }
